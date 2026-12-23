@@ -3,6 +3,7 @@ import { Activity, ArrowUpRight, Bell, BookOpen, Check, ChevronDown, CircleDolla
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { backendReady, supabase, FINANCIAL_NEWS_URL, SUPABASE_PUBLISHABLE_KEY } from './supabase';
 import Landing from './Landing';
+import './workspace.css';
 
 type Tab = 'Overview' | 'Journal' | 'Signals' | 'Market News' | 'Membership' | 'Admin Panel';
 type Trade = { id: string; symbol: string; side: string; entry: number; exit: number | null; result: number | null; traded_at: string; notes: string | null; stop_loss?: number | null; take_profit?: number | null; lot_size?: number | null; risk_percent?: number | null };

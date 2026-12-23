@@ -10,7 +10,6 @@ type SignalItem = { id: string; signal_code: string; symbol: string; side: strin
 type NewsItem = { title: string; source: string; url: string; publishedAt?: string; category?: string };
 type CalendarEvent = { id: string; ts: number; time: string; currency: string; impact: string; title: string; forecast: string; previous: string; actual: string; status?: string; confidence?: string; url?: string };
 type RequestRow = { id: string; user_id: string; proof_path?: string | null; trading_account?: string; registered_email?: string; deposit_usd?: number; utr_reference?: string; amount_inr?: number; method?: string; status: string; created_at: string; profiles?: { email: string | null; display_name: string | null } | null };
-const chart = [{ day: 'Mon', p: 320 }, { day: 'Tue', p: 480 }, { day: 'Wed', p: 410 }, { day: 'Thu', p: 690 }, { day: 'Fri', p: 610 }, { day: 'Sat', p: 790 }, { day: 'Sun', p: 940 }];
 const UPI = 'mdrasheikh23@oksbi';
 const KASPER_URL = 'https://client.kasperfx.com/client/register/6a4da0a71f71a';
 

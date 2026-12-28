@@ -13,7 +13,7 @@
 ## Completed and committed
 - Public landing experience rebranded as 101 CLUB by Pipsvillian.
 - Unverified public membership price and broker-linked payment journeys removed from visible member/admin UI.
-- Four editable SVG brand assets and brand guidelines.
+- Four core brand SVG assets, four editable social/content templates and brand guidelines.
 - Product and technical architecture.
 - Proposed Supabase core migration with RLS-first access model, immutable published signal facts and event history.
 - Telegram channel/bot operating playbook.

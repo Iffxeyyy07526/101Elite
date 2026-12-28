@@ -28,7 +28,7 @@ A premium trading education and market-intelligence community built around prepa
 
 ## Local development
 
-Requires Node.js 20+.
+Requires Node.js 24 LTS.
 
 1. Install dependencies: npm install
 2. Copy .env.example to .env.local only after selecting the correct Supabase project.

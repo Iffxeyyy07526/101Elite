@@ -267,6 +267,12 @@ create index if not exists club_support_user_created_idx on public.club_support_
 create index if not exists club_analytics_name_time_idx on public.club_analytics_events(event_name,occurred_at desc);
 
 grant select on public.club_education_articles, public.club_market_updates, public.club_announcements to anon, authenticated;
+-- Authenticated users receive table privileges, while the RLS policies above
+-- restrict write operations to admins and own-record scopes.
+grant insert, update, delete on public.club_memberships to authenticated;
+grant insert, update, delete on public.club_education_articles to authenticated;
+grant insert, update, delete on public.club_market_updates to authenticated;
+grant insert, update, delete on public.club_announcements to authenticated;
 grant select, update on public.club_profiles to authenticated;
 grant select on public.club_memberships, public.club_signals, public.club_signal_events to authenticated;
 grant insert, update, delete on public.club_signals to authenticated;

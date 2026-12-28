@@ -16,6 +16,10 @@ A premium trading education and market-intelligence community built around prepa
 - Proposed Supabase schema migration with row-level security policies.
 - GitHub Actions build workflow.
 
+## Review dashboard
+
+A consolidated owner review dashboard is available at `public/review-dashboard.html`. Open it at `/review-dashboard.html` once the Vercel preview is configured, or inspect the source directly in GitHub.
+
 ## Repository
 
 - Default branch: main (legacy baseline)

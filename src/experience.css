@@ -111,3 +111,5 @@
   .elite-transparency{padding-top:82px;padding-bottom:82px}
   .elite-faq{padding-bottom:85px}
 }
+
+.elite-brand-image{width:42px;height:42px;flex:none;object-fit:cover;border:1px solid #7250b4;border-radius:13px;box-shadow:0 0 24px #8d4dff18}

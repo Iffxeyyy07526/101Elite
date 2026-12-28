@@ -11,7 +11,7 @@ A premium trading education and market-intelligence community built around prepa
 - Supabase client integration scaffold.
 - Private trading journal UI and personal performance calculations.
 - Signal desk UI scaffold.
-- Brand vector assets and identity guide.
+- Brand vector assets, identity guide and editable signal-card / market-brief / education / story templates.
 - Initial content library and Telegram operations playbook.
 - Proposed Supabase schema migration with row-level security policies.
 - GitHub Actions build workflow.

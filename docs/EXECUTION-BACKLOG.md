@@ -26,7 +26,8 @@ Statuses: DONE, IN PROGRESS, BLOCKED, NOT STARTED. A draft or design is not a de
 ## Phase 3 — Brand identity and creative assets
 - [x] Initial compact mark, wordmark, favicon and social share SVG assets.
 - [x] Brand guidelines committed.
-- [ ] Export final raster sizes, Telegram avatar/channel banners and reusable campaign templates. **IN PROGRESS**
+- [x] Create reusable SVG signal-card, market-brief, education-carousel and Instagram-story templates.
+- [ ] Export final raster sizes and Telegram avatar/channel banners. **IN PROGRESS**
 - [ ] Trademark / brand clearance. **NOT STARTED**
 
 ## Phase 4 — Product and technical architecture

@@ -24,7 +24,7 @@ export default function Landing({ onEnter, onCreate }: Props) {
   return <main className="elite-site">
     <div className="elite-noise" aria-hidden="true"/>
     <header className="elite-header">
-      <a className="elite-brand" href="#home" aria-label="101 CLUB home"><span className="elite-brand-symbol">101<span>✳</span></span><span className="elite-brand-word">101<span>CLUB</span><small>BY PIPSVILLIAN</small></span></a>
+      <a className="elite-brand" href="#home" aria-label="101 CLUB home"><img className="elite-brand-image" src="/brand/101-club-mark.svg" alt="" /><span className="elite-brand-word">101<span>CLUB</span><small>BY PIPSVILLIAN</small></span></a>
       <button className="elite-menu-toggle" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
       <nav className={`elite-nav ${menuOpen ? 'is-open' : ''}`}><a href="#platform" onClick={closeMenu}>Platform</a><a href="#education" onClick={closeMenu}>Education</a><a href="#research" onClick={closeMenu}>Research</a><a href="#method" onClick={closeMenu}>Method</a><a href="#faq" onClick={closeMenu}>FAQ</a><a href="#membership" onClick={closeMenu}>Membership</a><button className="elite-nav-login" onClick={() => {closeMenu();onEnter();}}>Log in</button><button className="elite-nav-cta" onClick={() => {closeMenu();onCreate();}}>Get access <ArrowUpRight size={15}/></button></nav>
     </header>
@@ -88,6 +88,6 @@ export default function Landing({ onEnter, onCreate }: Props) {
       </div>
     </section>
     <section className="elite-final-cta"><div className="elite-final-glow"/><div className="elite-section-kicker">THE NEXT MOVE IS YOURS</div><h2>Trade the plan.<br/><em>Own the process.</em></h2><p>Build a cleaner routine around the decisions you make every day.</p><button className="elite-button-primary" onClick={onCreate}>Explore 101 CLUB <ArrowUpRight size={17}/></button><span className="elite-final-index">101 CLUB / BY PIPSVILLIAN</span></section>
-    <footer className="elite-footer"><a className="elite-brand" href="#home"><span className="elite-brand-symbol">101<span>✳</span></span><span className="elite-brand-word">101<span>CLUB</span><small>BY PIPSVILLIAN</small></span></a><span>© 2026 101 CLUB by Pipsvillian. Educational information only. Trading involves risk; no results are guaranteed.</span><span>BUILT FOR DISCIPLINE.</span></footer>
+    <footer className="elite-footer"><a className="elite-brand" href="#home"><img className="elite-brand-image" src="/brand/101-club-mark.svg" alt="" /><span className="elite-brand-word">101<span>CLUB</span><small>BY PIPSVILLIAN</small></span></a><span>© 2026 101 CLUB by Pipsvillian. Educational information only. Trading involves risk; no results are guaranteed.</span><span>BUILT FOR DISCIPLINE.</span></footer>
   </main>;
 }

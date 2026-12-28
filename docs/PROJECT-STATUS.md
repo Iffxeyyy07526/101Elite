@@ -3,6 +3,10 @@
 **Updated:** 28 December 2026  
 **Overall status:** INCOMPLETE — substantial foundation work committed; deployment and operational integrations remain blocked.
 
+## Review dashboard
+- Consolidated dashboard committed at `public/review-dashboard.html` with project summary, assets, content inventory, security work, research, launch blockers and file links.
+- Dashboard is not yet hosted because no Vercel project is available in the connected team.
+
 ## Repository
 - Repository: Iffxeyyy07526/101Elite
 - Work branch: 101-club-foundation

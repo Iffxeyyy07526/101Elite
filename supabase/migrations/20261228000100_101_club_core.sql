@@ -246,6 +246,20 @@ returns trigger language plpgsql
 set search_path = pg_catalog, public
 as $$
 begin
+  if old.status <> 'draft' and new.status = 'draft' then
+    raise exception 'Published signals cannot be returned to draft';
+  end if;
+
+  if old.status = 'draft' and new.status not in ('draft','published','cancelled') then
+    raise exception 'Invalid transition from draft';
+  elsif old.status = 'published' and new.status not in ('published','active','cancelled') then
+    raise exception 'Invalid transition from published';
+  elsif old.status = 'active' and new.status not in ('active','tp_hit','sl_hit','breakeven','closed','cancelled') then
+    raise exception 'Invalid transition from active';
+  elsif old.status in ('tp_hit','sl_hit','breakeven','closed','cancelled') and new.status is distinct from old.status then
+    raise exception 'Terminal signal status cannot be changed';
+  end if;
+
   if old.status <> 'draft' and (
     new.signal_code is distinct from old.signal_code or
     new.instrument is distinct from old.instrument or

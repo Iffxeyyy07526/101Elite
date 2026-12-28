@@ -53,6 +53,17 @@ create table if not exists public.club_memberships (
   check (expires_at is null or starts_at is null or expires_at > starts_at)
 );
 
+create table if not exists public.club_membership_events (
+  id uuid primary key default gen_random_uuid(),
+  membership_id uuid not null references public.club_memberships(id) on delete restrict,
+  user_id uuid not null references auth.users(id) on delete restrict,
+  actor_id uuid references auth.users(id),
+  event_type text not null,
+  before_state jsonb,
+  after_state jsonb,
+  created_at timestamptz not null default now()
+);
+
 create table if not exists public.club_signals (
   id uuid primary key default gen_random_uuid(),
   signal_code text not null unique,
@@ -154,7 +165,7 @@ create table if not exists public.club_audit_log (
 do $$
 declare t text;
 begin
-  foreach t in array array['club_profiles','club_memberships','club_signals','club_signal_events','club_education_articles','club_market_updates','club_announcements','club_support_tickets','club_analytics_events','club_audit_log']
+  foreach t in array array['club_profiles','club_memberships','club_membership_events','club_signals','club_signal_events','club_education_articles','club_market_updates','club_announcements','club_support_tickets','club_analytics_events','club_audit_log']
   loop execute format('alter table public.%I enable row level security', t); end loop;
 end $$;
 
@@ -173,6 +184,8 @@ create policy club_profiles_read_self_admin on public.club_profiles for select t
 create policy club_profiles_admin_update on public.club_profiles for update to authenticated using (public.club_is_admin()) with check (public.club_is_admin());
 create policy club_memberships_read_self_admin on public.club_memberships for select to authenticated using (user_id=auth.uid() or public.club_is_admin());
 create policy club_memberships_admin_manage on public.club_memberships for all to authenticated using (public.club_is_admin()) with check (public.club_is_admin());
+
+create policy club_membership_events_read_self_admin on public.club_membership_events for select to authenticated using (user_id=auth.uid() or public.club_is_admin());
 
 create policy club_signals_read_published on public.club_signals for select to authenticated using (status <> 'draft' or public.club_is_admin());
 create policy club_signals_admin_manage on public.club_signals for all to authenticated using (public.club_is_admin()) with check (public.club_is_admin());
@@ -200,6 +213,34 @@ create policy club_audit_admin_insert on public.club_audit_log for insert to aut
 
 -- Published signal facts are immutable. Corrections must be a new event/revision,
 -- never a silent edit to the published setup.
+create or replace function public.club_record_membership_event()
+returns trigger language plpgsql security definer
+set search_path = pg_catalog, public
+as $
+begin
+  if tg_op = 'INSERT' then
+    insert into public.club_membership_events(membership_id, user_id, actor_id, event_type, after_state)
+    values (new.id, new.user_id, auth.uid(), 'created', to_jsonb(new));
+    return new;
+  end if;
+
+  insert into public.club_membership_events(membership_id, user_id, actor_id, event_type, before_state, after_state)
+  values (
+    new.id,
+    new.user_id,
+    auth.uid(),
+    case when old.status is distinct from new.status then 'status_changed' else 'updated' end,
+    to_jsonb(old),
+    to_jsonb(new)
+  );
+  return new;
+end;
+$;
+
+drop trigger if exists club_memberships_audit_events on public.club_memberships;
+create trigger club_memberships_audit_events after insert or update on public.club_memberships
+for each row execute function public.club_record_membership_event();
+
 create or replace function public.club_guard_published_signal()
 returns trigger language plpgsql
 set search_path = pg_catalog, public
@@ -259,6 +300,7 @@ revoke execute on function public.club_is_admin() from public, anon;
 grant execute on function public.club_is_admin() to authenticated;
 
 create index if not exists club_memberships_user_status_idx on public.club_memberships(user_id,status);
+create index if not exists club_membership_events_user_created_idx on public.club_membership_events(user_id,created_at desc);
 create index if not exists club_signals_status_created_idx on public.club_signals(status,created_at desc);
 create index if not exists club_signal_events_signal_created_idx on public.club_signal_events(signal_id,created_at);
 create index if not exists club_education_status_category_idx on public.club_education_articles(status,category);
@@ -269,12 +311,12 @@ create index if not exists club_analytics_name_time_idx on public.club_analytics
 grant select on public.club_education_articles, public.club_market_updates, public.club_announcements to anon, authenticated;
 -- Authenticated users receive table privileges, while the RLS policies above
 -- restrict write operations to admins and own-record scopes.
-grant insert, update, delete on public.club_memberships to authenticated;
-grant insert, update, delete on public.club_education_articles to authenticated;
-grant insert, update, delete on public.club_market_updates to authenticated;
-grant insert, update, delete on public.club_announcements to authenticated;
+grant insert, update on public.club_memberships to authenticated;
+grant insert, update on public.club_education_articles to authenticated;
+grant insert, update on public.club_market_updates to authenticated;
+grant insert, update on public.club_announcements to authenticated;
 grant select, update on public.club_profiles to authenticated;
-grant select on public.club_memberships, public.club_signals, public.club_signal_events to authenticated;
+grant select on public.club_memberships, public.club_membership_events, public.club_signals, public.club_signal_events to authenticated;
 grant insert, update, delete on public.club_signals to authenticated;
 grant insert on public.club_signal_events to authenticated;
 grant insert, select on public.club_support_tickets to authenticated;

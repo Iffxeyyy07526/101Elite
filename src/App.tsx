@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
-import { Activity, ArrowUpRight, Bell, BookOpen, Check, ChevronDown, CircleDollarSign, ExternalLink, FileCheck, Filter, Globe2, LayoutDashboard, LogOut, Menu, Newspaper, Plus, Search, Send, ShieldCheck, Signal, Target, TrendingUp, Users, Wallet, X, Zap } from 'lucide-react';
+import { Activity, ArrowUpRight, Bell, BookOpen, Check, ChevronDown, CircleDollarSign, ExternalLink, FileCheck, Filter, Globe2, LayoutDashboard, LogOut, Menu, Newspaper, Plus, Search, ShieldCheck, Signal, Target, TrendingUp, Users, X, Zap } from 'lucide-react';
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { backendReady, supabase, FINANCIAL_NEWS_URL, SUPABASE_PUBLISHABLE_KEY } from './supabase';
 import Landing from './Landing';

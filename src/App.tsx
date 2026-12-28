@@ -10,9 +10,6 @@ type Trade = { id: string; symbol: string; side: string; entry: number; exit: nu
 type SignalItem = { id: string; signal_code: string; symbol: string; side: string; entry: string; stop_loss: string; take_profit: string; risk_text: string; explanation: string | null; status: string; created_at: string };
 type NewsItem = { title: string; source: string; url: string; publishedAt?: string; category?: string };
 type CalendarEvent = { id: string; ts: number; time: string; currency: string; impact: string; title: string; forecast: string; previous: string; actual: string; status?: string; confidence?: string; url?: string };
-type RequestRow = { id: string; user_id: string; proof_path?: string | null; trading_account?: string; registered_email?: string; deposit_usd?: number; utr_reference?: string; amount_inr?: number; method?: string; status: string; created_at: string; profiles?: { email: string | null; display_name: string | null } | null };
-const UPI = 'mdrasheikh23@oksbi';
-const KASPER_URL = 'https://client.kasperfx.com/client/register/6a4da0a71f71a';
 
 function App() {
   const [tab, setTab] = useState<Tab>('Overview');
@@ -32,17 +29,14 @@ function App() {
   const [newsLoading, setNewsLoading] = useState(false);
   const [newsError, setNewsError] = useState('');
   const [deskUpdated, setDeskUpdated] = useState('');
-  const [verificationRows, setVerificationRows] = useState<RequestRow[]>([]);
-  const [paymentRows, setPaymentRows] = useState<RequestRow[]>([]);
   const [members, setMembers] = useState<any[]>([]);
   const [memberships, setMemberships] = useState<any[]>([]);
   const [modal, setModal] = useState<'trade' | 'signal' | ''>('');
   const [toast, setToast] = useState('');
   const [query, setQuery] = useState('');
   const [membershipStatus, setMembershipStatus] = useState('No active membership');
-  const [verificationStatus, setVerificationStatus] = useState('Not submitted');
+  const [verificationStatus, setVerificationStatus] = useState('Membership programme paused');
   const [loading, setLoading] = useState(false);
-  const [busyId, setBusyId] = useState('');
 
   const notify = (message: string) => { setToast(message); window.setTimeout(() => setToast(''), 3200); };
   const isAdmin = profile?.role === 'admin';
@@ -58,36 +52,30 @@ function App() {
     if (!supabase || !session?.user) return;
     setLoading(true);
     const uid = session.user.id;
-    const [p, t, s, m, v, pay] = await Promise.all([
+    const [p, t, s, m] = await Promise.all([
       supabase.from('profiles').select('*').eq('id', uid).maybeSingle(),
       supabase.from('journal_trades').select('*').eq('user_id', uid).order('traded_at', { ascending: false }).limit(200),
       supabase.from('trading_signals').select('*').order('created_at', { ascending: false }).limit(100),
       supabase.from('memberships').select('*').eq('user_id', uid).order('created_at', { ascending: false }).limit(5),
-      supabase.from('verification_requests').select('*').eq('user_id', uid).order('created_at', { ascending: false }).limit(1),
-      supabase.from('payment_submissions').select('*').eq('user_id', uid).order('created_at', { ascending: false }).limit(1),
     ]);
     if (p.error) notify(`Profile: ${p.error.message}`); else setProfile(p.data);
     if (t.error) notify(`Journal: ${t.error.message}`); else setTrades(t.data || []);
     if (s.error) notify(`Signals: ${s.error.message}`); else setSignals(s.data || []);
     setMemberships(m.data || []);
     setMembershipStatus(m.data?.find((x: any) => x.status === 'active') ? 'Active' : (m.data?.[0]?.status || 'No active membership').replace(/_/g, ' '));
-    setVerificationStatus(v.data?.[0]?.status?.replace(/_/g, ' ') || pay.data?.[0]?.status?.replace(/_/g, ' ') || 'Not submitted');
+    setVerificationStatus(m.data?.[0]?.status?.replace(/_/g, ' ') || 'Membership programme paused');
     setLoading(false);
   }, [session]);
 
   const loadAdmin = useCallback(async () => {
     if (!supabase || !isAdmin) return;
-    const [v, p, u, m] = await Promise.all([
-      supabase.from('verification_requests').select('*').order('created_at', { ascending: false }).limit(100),
-      supabase.from('payment_submissions').select('*').order('created_at', { ascending: false }).limit(100),
+    const [u, m] = await Promise.all([
       supabase.from('profiles').select('id,email,display_name,role,created_at').order('created_at', { ascending: false }).limit(200),
       supabase.from('memberships').select('*').order('created_at', { ascending: false }).limit(200),
     ]);
-    if (v.error || p.error || u.error || m.error) notify('Some admin records could not be loaded. Check database policies.');
-    const profileMap = new Map((u.data || []).map((x: any) => [x.id, x]));
-    setVerificationRows((v.data || []).map((x: any) => ({ ...x, profiles: profileMap.get(x.user_id) || null })));
-    setPaymentRows((p.data || []).map((x: any) => ({ ...x, profiles: profileMap.get(x.user_id) || null })));
-    setMembers(u.data || []); setMemberships(m.data || []);
+    if (u.error || m.error) notify('Some admin records could not be loaded. Check database policies.');
+    setMembers(u.data || []);
+    setMemberships(m.data || []);
   }, [isAdmin]);
 
   useEffect(() => { loadWorkspace(); }, [loadWorkspace]);
@@ -149,46 +137,6 @@ function App() {
     await supabase.from('signal_audit').insert({ signal_id: signal.id, actor_id: session.user.id, action: 'published', before_state: signal, after_state: data });
     await supabase.from('admin_audit').insert({ actor_id: session.user.id, action: 'published_signal', entity_type: 'trading_signal', entity_id: signal.id, after_state: data });
     await loadWorkspace(); notify('Signal published to members.');
-  };
-
-  const uploadProof = async (file: File | null, bucket: string) => {
-    if (!file || !supabase || !session?.user) return null;
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '-');
-    const path = `${session.user.id}/${Date.now()}-${safeName}`;
-    const { error } = await supabase.storage.from(bucket).upload(path, file, { upsert: false });
-    if (error) throw error;
-    return path;
-  };
-  const submitPayment = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault(); if (!supabase || !session?.user) return;
-    const f = new FormData(e.currentTarget);
-    try {
-      const proof = await uploadProof(f.get('proof') as File, 'verification-proofs');
-      const { error } = await supabase.from('payment_submissions').insert({ user_id: session.user.id, utr_reference: String(f.get('utr')).trim(), proof_path: proof });
-      if (error) throw error;
-      await loadWorkspace(); notify('Payment submitted for manual review.'); (e.target as HTMLFormElement).reset();
-    } catch (err: any) { notify(err.message || 'Payment submission failed.'); }
-  };
-  const submitKasper = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault(); if (!supabase || !session?.user) return;
-    const f = new FormData(e.currentTarget);
-    try {
-      const proof = await uploadProof(f.get('proof') as File, 'verification-proofs');
-      const { error } = await supabase.from('verification_requests').insert({ user_id: session.user.id, trading_account: String(f.get('account')).trim(), registered_email: String(f.get('email')).trim(), deposit_usd: Number(f.get('deposit')), proof_path: proof });
-      if (error) throw error;
-      await loadWorkspace(); notify('Kasper FX account submitted for manual review.'); (e.target as HTMLFormElement).reset();
-    } catch (err: any) { notify(err.message || 'Verification submission failed.'); }
-  };
-
-  const reviewRequest = async (row: RequestRow, kind: 'kasper' | 'payment', approve: boolean) => {
-    if (!supabase || !isAdmin) return;
-    setBusyId(row.id);
-    const { error } = await supabase.rpc('admin_review_membership_request', { p_kind: kind, p_request_id: row.id, p_approve: approve });
-    setBusyId('');
-    if (error) return notify(error.message);
-    await loadAdmin();
-    await loadWorkspace();
-    notify(`${kind === 'kasper' ? 'Kasper verification' : 'Payment'} ${approve ? 'approved and membership activated' : 'rejected'}.`);
   };
 
   const filteredTrades = useMemo(() => trades.filter(t => `${t.symbol} ${t.side} ${t.notes || ''}`.toLowerCase().includes(query.toLowerCase())), [trades, query]);
@@ -254,5 +202,4 @@ function Stat({ label, value, change, icon, positive }: any) { return <div class
 function TradeTable({ trades }: { trades: Trade[] }) { return <div className="tablewrap"><table><thead><tr><th>INSTRUMENT</th><th>DIRECTION</th><th>ENTRY</th><th>EXIT</th><th>RESULT</th><th>DATE</th></tr></thead><tbody>{trades.map(t => <tr key={t.id}><td><b>{t.symbol}</b><small>{t.notes || ''}</small></td><td><span className={t.side === 'BUY' ? 'pill green' : 'pill red'}>{t.side}</span></td><td>{t.entry}</td><td>{t.exit ?? 'Open'}</td><td className={Number(t.result || 0) >= 0 ? 'positive' : 'negative'}>{t.result == null ? '—' : `${Number(t.result) >= 0 ? '+' : ''}${t.result}`}</td><td>{new Date(t.traded_at).toLocaleString()}</td></tr>)}</tbody></table>{!trades.length && <div className="empty">No journal trades yet. Add your first trade.</div>}</div>; }
 function SignalRow({ s, admin, publish }: any) { return <div className="signalrow"><div className="signalicon"><Signal size={18}/></div><div className="signalmain"><div><b>{s.symbol}</b><span className={s.side === 'BUY' ? 'pill green' : 'pill red'}>{s.side}</span><small>{s.signal_code} · {new Date(s.created_at).toLocaleString()}</small></div><div className="signaldata"><span>ENTRY <b>{s.entry}</b></span><span>STOP LOSS <b>{s.stop_loss}</b></span><span>TAKE PROFIT <b>{s.take_profit}</b></span><span>RISK <b>{s.risk_text}</b></span></div></div><div className="signalend"><span className={['published','active'].includes(s.status) ? 'pill green' : s.status === 'draft' ? 'pill amber' : 'pill'}>{s.status.toUpperCase()}</span>{admin && s.status === 'draft' && <button className="textbtn" onClick={publish}>Publish</button>}</div></div>; }
 function NewsPanel({ news }: { news: NewsItem[] }) { return <section className="panel newsmini"><div className="panelhead"><div><h3>Market pulse</h3><p>Latest financial headlines</p></div><Globe2 size={18}/></div>{news.length ? news.map((n, i) => <a className="headline" key={i} href={n.url} target="_blank" rel="noreferrer"><span>{n.source}</span><b>{n.title}</b></a>) : <div className="empty"><Newspaper size={23}/><b>News feed unavailable</b><p>Free news provider may be temporarily delayed.</p></div>}</section>; }
-function RequestCard({ row, kind, busy, review }: { row: RequestRow; kind: 'kasper' | 'payment'; busy: boolean; review: (row: RequestRow, kind: 'kasper' | 'payment', approve: boolean) => void }) { const [proofUrl, setProofUrl] = useState(''); useEffect(() => { let live = true; if (row.proof_path && supabase) supabase.storage.from('verification-proofs').createSignedUrl(row.proof_path, 300).then(({ data }: any) => { if (live && data?.signedUrl) setProofUrl(data.signedUrl); }); return () => { live = false; }; }, [row.proof_path]); return <div className="adminsignal requestcard"><div><b>{row.profiles?.email || row.user_id}</b><small>{kind === 'kasper' ? `Account ${row.trading_account} · ${row.registered_email} · Deposit $${row.deposit_usd}` : `₹${row.amount_inr} · UTR ${row.utr_reference}`}</small><small>{new Date(row.created_at).toLocaleString()}</small>{proofUrl && <a className="textbtn" href={proofUrl} target="_blank" rel="noreferrer">View uploaded proof <ExternalLink size={13}/></a>}<span className="pill amber">{row.status.replace(/_/g, ' ')}</span></div>{['pending','under_review'].includes(row.status) && <div className="reviewactions"><button className="btn small primary" disabled={busy} onClick={() => review(row, kind, true)}>Approve</button><button className="btn small ghost" disabled={busy} onClick={() => review(row, kind, false)}>Reject</button></div>}</div>; }
 export default App;

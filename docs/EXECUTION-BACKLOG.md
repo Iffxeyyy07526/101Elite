@@ -83,8 +83,10 @@ Statuses: DONE, IN PROGRESS, BLOCKED, NOT STARTED. A draft or design is not a de
 - [ ] Connect Telegram, market-data, email and support providers. **BLOCKED / NOT STARTED**
 
 ## Phase 12 — Quality assurance
-- [x] GitHub Actions build workflow added.
-- [ ] Workflow run / typecheck / build result. **NOT VERIFIED — no workflow run returned**
+- [x] GitHub Actions build workflow added (Node.js 24 LTS).
+- [x] Static migration safety check executed against the proposed SQL: 11 RLS tables, 22 policies and 6 pinned functions passed.
+- [x] First CI build identified a missing LockKeyhole import; fixed in the implementation branch.
+- [ ] Rerun typecheck / production build after the fix. **PENDING — no post-fix workflow run returned**
 - [ ] Unit, integration, E2E, RLS and accessibility tests. **NOT TESTED**
 - [ ] Security review and dependency audit. **NOT TESTED**
 - [ ] Fix all release-blocking failures. **NOT STARTED**

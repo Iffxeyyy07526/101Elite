@@ -197,6 +197,67 @@ create policy club_analytics_admin_read on public.club_analytics_events for sele
 create policy club_audit_admin_read on public.club_audit_log for select to authenticated using (public.club_is_admin());
 create policy club_audit_admin_insert on public.club_audit_log for insert to authenticated with check (public.club_is_admin());
 
+
+-- Published signal facts are immutable. Corrections must be a new event/revision,
+-- never a silent edit to the published setup.
+create or replace function public.club_guard_published_signal()
+returns trigger language plpgsql
+set search_path = pg_catalog, public
+as $
+begin
+  if old.status <> 'draft' and (
+    new.signal_code is distinct from old.signal_code or
+    new.instrument is distinct from old.instrument or
+    new.direction is distinct from old.direction or
+    new.timeframe is distinct from old.timeframe or
+    new.entry_zone is distinct from old.entry_zone or
+    new.invalidation_price is distinct from old.invalidation_price or
+    new.targets is distinct from old.targets or
+    new.risk_context is distinct from old.risk_context or
+    new.thesis is distinct from old.thesis or
+    new.author_id is distinct from old.author_id or
+    new.published_at is distinct from old.published_at
+  ) then
+    raise exception 'Published signal content is immutable; create a correction event instead';
+  end if;
+  return new;
+end;
+$;
+
+create or replace function public.club_record_signal_event()
+returns trigger language plpgsql security definer
+set search_path = pg_catalog, public
+as $
+begin
+  if tg_op = 'INSERT' then
+    insert into public.club_signal_events(signal_id, actor_id, event_type, after_state)
+    values (new.id, auth.uid(), 'created', to_jsonb(new));
+    return new;
+  end if;
+
+  insert into public.club_signal_events(signal_id, actor_id, event_type, before_state, after_state)
+  values (
+    new.id,
+    auth.uid(),
+    case when old.status is distinct from new.status then 'status_changed' else 'draft_updated' end,
+    to_jsonb(old),
+    to_jsonb(new)
+  );
+  return new;
+end;
+$;
+
+drop trigger if exists club_signals_guard_immutable on public.club_signals;
+create trigger club_signals_guard_immutable before update on public.club_signals
+for each row execute function public.club_guard_published_signal();
+
+drop trigger if exists club_signals_audit_events on public.club_signals;
+create trigger club_signals_audit_events after insert or update on public.club_signals
+for each row execute function public.club_record_signal_event();
+
+revoke execute on function public.club_is_admin() from public, anon;
+grant execute on function public.club_is_admin() to authenticated;
+
 create index if not exists club_memberships_user_status_idx on public.club_memberships(user_id,status);
 create index if not exists club_signals_status_created_idx on public.club_signals(status,created_at desc);
 create index if not exists club_signal_events_signal_created_idx on public.club_signal_events(signal_id,created_at);

@@ -1,12 +1,13 @@
 {
-  "name": "101elite-trading-ecosystem",
+  "name": "101-club-by-pipsvillian",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "check:migration": "node scripts/check-migration.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.0",

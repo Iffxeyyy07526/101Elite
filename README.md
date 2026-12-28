@@ -1,88 +1,87 @@
-# 101ELITE — The Complete Trading Ecosystem
+# 101 CLUB by Pipsvillian
 
-Premium dark-luxury trading SaaS starter built with React, Vite, TypeScript, Recharts and Supabase client.
+A premium trading education and market-intelligence community built around preparation, transparent research, risk awareness and honest review.
 
-## Included
-- Responsive 101ELITE workspace UI
-- Overview dashboard and performance chart (clearly labelled illustrative preview values)
-- Supabase Auth sign-up/sign-in and protected workspace session
-- Trading journal persisted per authenticated user with Row Level Security
-- Database-backed signal desk with admin-only draft creation, publishing and audit records
-- Market news panel connected to the free GDELT Edge Function feed
-- Membership options and exact Kasper FX referral link
-- Manual Kasper FX verification and UPI payment submission with private proof uploads
-- Admin workspace with member list, payment/verification queues, signed proof links and approval/rejection workflows
-- Supabase schema starter with RLS policies and audit tables
+**Positioning:** Trade the plan. Own the process.
 
-## Run locally
-1. Install Node.js 20+.
-2. `npm install`
-3. Copy `.env.example` to `.env.local` (the project URL and publishable key are already populated for this Supabase project).
-4. `npm run dev`
+## Current implementation
 
-Build: `npm run build`
+- React 18, Vite 6 and TypeScript.
+- Responsive public landing experience and authenticated workspace UI.
+- Supabase client integration scaffold.
+- Private trading journal UI and personal performance calculations.
+- Signal desk UI scaffold.
+- Brand vector assets, identity guide and editable signal-card / market-brief / education / story templates.
+- Initial content library and Telegram operations playbook.
+- Proposed Supabase schema migration with row-level security policies.
+- GitHub Actions build workflow.
 
-## Important production setup
-The app is connected to the configured Supabase project for authentication, journal persistence, signals, manual membership submissions and admin review. It is not a payment processor or broker verification integration. Membership decisions remain manual. GDELT is a free general-news feed, not a licensed institutional real-time terminal.
+## Review dashboard
 
-### Supabase
-The configured Supabase project already has the schema, private proof buckets, Edge Function and admin account role provisioned. For another environment, run `supabase/schema.sql`, create private storage buckets and set the Vite environment variables. Never expose a service-role key in frontend code.
-6. Implement Edge Functions/server routes for review decisions, membership activation, signal publishing, and audit logging. Do not trust browser-submitted admin actions.
+A consolidated owner review dashboard is available at `public/review-dashboard.html`. Open it at `/review-dashboard.html` once the Vercel preview is configured, or inspect the source directly in GitHub.
 
-### Kasper FX verification
-The supplied referral link is included exactly. The link does not grant API access to client account or deposit records. Connect an authorised Kasper FX IB API/reporting feed to a server-side verification function. Until then, administrators must independently verify accounts and deposits manually. Uploaded screenshots alone are not proof of a verified deposit.
+## Repository
 
-### Payments
-Connect a compliant payment gateway and verify payment webhooks server-side before activating direct memberships. Never activate membership based only on a client-side success screen.
+- Default branch: main (legacy baseline)
+- 101 CLUB work: 101-club-foundation
+- Brand guide: docs/BRAND-GUIDELINES.md
+- Product architecture: docs/PRODUCT-AND-TECHNICAL-ARCHITECTURE.md
+- Infrastructure audit: docs/PHASE-0-INFRASTRUCTURE-AUDIT.md
+- Content library: docs/CONTENT-LIBRARY.md
+- Telegram runbook: docs/TELEGRAM-OPERATIONS-PLAYBOOK.md
 
-### News
-Choose a licensed financial-news provider. Store API keys server-side and proxy requests through a backend endpoint. The current client-side sample request uses a demo key and is not a production news integration; replace it with your provider endpoint before launch.
+## Local development
 
-### Signals
-Signal drafts and publishing are database-backed. Only admins can create and publish signals; audit events are recorded. Never present sample performance as live recommendations.
+Requires Node.js 24 LTS.
 
-### Before public launch
-- Configure Supabase Auth site URL and allowed redirect URLs for your deployed domain. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in Vercel Project Settings → Environment Variables (use the publishable key shown in `.env.example`).
-- Enable leaked-password protection and review remaining Supabase security/performance advisories.
-- Add rate limiting, input validation, secure file scanning and retention controls.
-- Test signup, journal isolation, proof upload, admin review and signal visibility with separate accounts.
-- Add a payment gateway or authorised broker verification feed only if you later request those integrations.
-- Run automated E2E and security tests.
-- Have legal/compliance counsel review broker affiliation, signals, risk disclosures, privacy and payment flows.
+1. Install dependencies: npm install
+2. Copy .env.example to .env.local only after selecting the correct Supabase project.
+3. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to a verified project URL and public publishable key.
+4. Start development: npm run dev
+5. Build: npm run build
 
-## Design system
-Obsidian `#0D0C12`, Midnight Navy `#141729`, Deep Royal Navy `#1A1B47`, Royal Purple `#231F7B`, Electric Violet `#6127DB`, Neon Purple `#902FFF`, Lavender `#C4B3FF`, Ice White `#E3E4F9`, Win `#55D69A`, Loss `#F28BA8`, Breakeven `#A8A9C4`.
+Never place a Supabase service-role key, Telegram bot token or other secret in a VITE_ variable or commit it to Git.
 
-## Connected Supabase project
+## Infrastructure status — 2026-12-28
 
-- Project: `101elite`
-- Project ref: `vmzrapkgapcpqzajuyyk`
-- Region: `ap-south-1` (Mumbai)
-- Supabase URL and publishable key are prefilled in `.env.example` for this project.
-- Never expose a service-role key in frontend code or any `VITE_` variable.
+- GitHub repository and implementation branch are accessible.
+- Existing Supabase project 101elite is inactive.
+- Active candidate 101-club-agent is not yet the canonical application backend and has a minimal application schema plus security advisor findings.
+- Vercel team is accessible but returned zero projects and zero deployments.
+- Telegram bot credentials and target channel IDs have not been verified.
+- No approved market-data provider credentials or redistribution agreement have been verified.
 
-### Backend provisioned
+The application is not yet deployed or production-ready. Do not infer live backend connectivity from a configured Supabase client.
 
-The connected project has the following tables with RLS enabled: `profiles`, `memberships`, `verification_requests`, `journal_trades`, `trading_signals`, `signal_audit`, `admin_audit`, `payment_submissions`, and `app_settings`. Private Storage buckets `verification-proofs` and `journal-media` are created with owner-folder policies. New auth users receive a member profile automatically.
+## Financial and membership boundaries
 
-### Membership and verification
+Payment collection and broker-linked verification are paused in the 101 CLUB interface. No trade execution, custody, brokerage deposits or withdrawals are supported. Membership prices and paid features will not be advertised until terms, payment provider and applicable compliance requirements are confirmed.
 
-- Direct plan: ₹5,000/month.
-- UPI payment address: `mdrasheikh23@oksbi`.
-- Payment approval is manual; collect and review the UTR/reference and payment proof.
-- Kasper FX: $200 minimum deposit; verification remains manual. The referral link is configured in the UI.
-- Do not mark a membership active until an administrator has reviewed the payment or IB proof.
+Signals must not be fabricated. Drafts, published calls and closed outcomes must be separately recorded with timestamps and an auditable event history. Do not publish actual signals until an authorised publisher and publishing policy exist.
 
-### Financial news
+## Database migration
 
-The `financial-news` Supabase Edge Function is deployed and uses the free GDELT DOC 2.0 public news API. It does not require an API key. Headlines are external links and should be checked at source; GDELT coverage, latency, and availability are not guaranteed.
+The file supabase/migrations/20261228000100_101_club_core.sql is a proposed additive schema for a future verified project. It has **not** been applied. Review it, confirm the target project and backup/recovery posture, then test it in a non-production environment before applying.
 
-### Required before production launch
+## Quality checks
 
-1. Add your administrator account: sign up once, then set your own profile role to `admin` in the Supabase SQL editor using your exact auth email, for example:
-   `update public.profiles set role='admin' where email='YOUR_SIGNUP_EMAIL';`
-   Do not expose admin role editing in the client.
-2. Configure Auth URL settings and allowed redirect URLs for your deployed domain.
-3. Verify deployed-domain authentication redirects and complete end-to-end tests; frontend build could not be verified in this environment because npm dependency installation timed out.
-4. Add a payment gateway only if you later want automated payment collection. Current UPI instructions are manual and do not verify payments.
-5. Test signup, RLS, file uploads, manual approval, and admin access with separate member/admin accounts before production.
+GitHub Actions runs npm install and npm run build for the implementation branch and pull requests targeting main or the implementation branch. A green workflow is necessary but not sufficient for launch.
+
+Required before production:
+- Confirm the canonical Supabase project and apply reviewed migrations in a test environment.
+- Verify RLS and member/admin isolation with separate test accounts.
+- Configure authentication URLs and redirect allowlists.
+- Add rate limiting, secure file upload controls and retention policy.
+- Configure Telegram secrets and test webhook verification/idempotency.
+- Select legitimate market-data providers and verify licensing/freshness.
+- Complete responsive, accessibility, security and end-to-end tests.
+- Configure Vercel project, environment variables, domain and preview workflow.
+- Obtain qualified legal/compliance review for the actual services and jurisdictions.
+
+## Brand
+
+Obsidian #090811, graphite #12101D, midnight #191626, electric violet #9B3DFF, deep violet #5311A3, lavender #D8C0FF and chrome #D9DBEA. See docs/BRAND-GUIDELINES.md.
+
+## Disclaimer
+
+Educational and informational content only. Trading involves substantial risk and may not be suitable for every person. Nothing on this site should be interpreted as a guarantee of returns or personalised investment advice.

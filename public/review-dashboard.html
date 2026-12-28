@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090811">
+<title>101 CLUB — Project Review Dashboard</title>
+<style>
+:root{color-scheme:dark;--bg:#090811;--panel:#13111d;--panel2:#191626;--line:#30263e;--text:#f1eff9;--muted:#a49bb5;--violet:#a76aff;--green:#7ed7a5;--amber:#f0c477;--red:#ef8b91}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#28133b 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}a{color:#d3b7ff;text-decoration:none}a:hover{text-decoration:underline;color:#fff}.shell{max-width:1240px;margin:auto;padding:32px 24px 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:13px}.brand img{width:48px;height:48px}.eyebrow{color:#b894e8;letter-spacing:2px;font-size:10px;font-weight:700}.brand h1{font-size:20px;letter-spacing:1px;margin:0}.tagline{color:var(--muted);font-size:12px}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:9px;padding:10px 14px;background:#1b1726;color:var(--text);font-weight:650;font-size:12px}.btn.primary{background:#6b35a5;border-color:#8b55c8}.hero{margin:34px 0 20px;padding:27px;border:1px solid #49345f;border-radius:18px;background:linear-gradient(120deg,#1c1428,#12101c 65%)}.hero h2{font-size:clamp(26px,4vw,42px);line-height:1.08;letter-spacing:-1.4px;margin:7px 0 12px}.hero p{color:#c1b8d0;max-width:780px;margin:0}.statusline{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:18px}.pill{border:1px solid var(--line);border-radius:30px;padding:5px 10px;font-size:10px;font-weight:750;letter-spacing:.4px}.pill.warn{color:var(--amber);border-color:#75572d;background:#3a2a17}.pill.ok{color:var(--green);border-color:#315f49;background:#14291e}.pill.neutral{color:#c9b7e6;background:#251a35;border-color:#594174}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 24px}.metric,.panel{border:1px solid var(--line);background:linear-gradient(145deg,#171421,#100f18);border-radius:13px;padding:17px}.metric strong{font-size:27px;display:block;letter-spacing:-1px}.metric span{font-size:11px;color:var(--muted)}.layout{display:grid;grid-template-columns:230px 1fr;gap:18px}.nav{align-self:start;position:sticky;top:18px;padding:12px}.nav button{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--muted);padding:10px;border-radius:8px;font:inherit;font-size:12px;cursor:pointer}.nav button.active,.nav button:hover{background:#241a32;color:#fff}.content{min-width:0}.section{display:none}.section.active{display:block}.section h2{font-size:22px;margin:0 0 5px}.sub{color:var(--muted);font-size:12px;margin:0 0 17px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:16px;min-width:0}.card h3{margin:0 0 7px;font-size:14px}.card p{color:var(--muted);font-size:12px;margin:0 0 10px}.card ul{padding-left:17px;color:#c7c0d1;font-size:12px;margin:8px 0}.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.links a{font-size:11px;border:1px solid var(--line);padding:6px 9px;border-radius:7px;background:#1b1725}.state{font-size:9px;letter-spacing:.7px;font-weight:800;color:var(--amber)}.state.done{color:var(--green)}.state.pending{color:var(--amber)}.state.blocked{color:var(--red)}.bar{height:7px;border-radius:9px;background:#282131;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#6d3ba4,#bd8bff)}.table{width:100%;border-collapse:collapse;font-size:12px}.table td,.table th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.table th{color:#b9a7d2;font-size:10px;letter-spacing:.6px}.muted{color:var(--muted)}.notice{border-left:3px solid var(--amber);padding:11px 13px;background:#211b17;color:#d8c6a6;border-radius:6px;font-size:12px;margin:12px 0}.search{width:100%;padding:11px 12px;border-radius:9px;border:1px solid var(--line);background:#0d0b14;color:var(--text);margin:0 0 12px}.footer{margin-top:25px;color:#81798e;font-size:10px;text-align:center}.hidden{display:none!important}
+@media(max-width:800px){.metrics{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.nav{position:static;display:flex;overflow:auto;gap:4px}.nav button{white-space:nowrap;width:auto}.grid{grid-template-columns:1fr}}@media(max-width:460px){.shell{padding:20px 14px 50px}.hero{padding:19px}.metric{padding:13px}.metric strong{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><img src="/brand/101-club-mark.svg" alt=""><div><div class="eyebrow">BY PIPSVILLIAN · PROJECT CONTROL ROOM</div><h1>101 CLUB REVIEW DASHBOARD</h1><div class="tagline">Trade the plan. Own the process.</div></div></div>
+ <div class="actions"><a class="btn" href="https://github.com/Iffxeyyy07526/101Elite" target="_blank" rel="noreferrer">GitHub repository ↗</a><a class="btn primary" href="https://github.com/Iffxeyyy07526/101Elite/pull/4" target="_blank" rel="noreferrer">Review draft PR #4 ↗</a></div>
+</header>
+<section class="hero">
+ <div class="eyebrow">PROJECT STATUS · 28 DECEMBER 2026</div>
+ <h2>One place to inspect the<br>101 CLUB foundation.</h2>
+ <p>This dashboard gathers the brand, public experience, content library, architecture, proposed database work, regulatory research and launch blockers. It is a review index—not proof of a live production deployment.</p>
+ <div class="statusline"><span class="pill warn">DRAFT · NOT PRODUCTION READY</span><span class="pill neutral">Branch: 101-club-foundation</span><span class="pill neutral">PR #4 open for review</span></div>
+</section>
+<div class="metrics">
+ <div class="metric"><strong>66</strong><span>Commits ahead of main at last comparison</span></div>
+ <div class="metric"><strong>32</strong><span>Changed files at last comparison</span></div>
+ <div class="metric"><strong>1,939</strong><span>Insertions at last comparison</span></div>
+ <div class="metric"><strong>130</strong><span>Editorial pieces drafted</span></div>
+</div>
+<div class="layout">
+<nav class="nav" aria-label="Dashboard sections">
+ <button class="active" data-tab="overview">Overview</button><button data-tab="product">Website & product</button><button data-tab="brand">Brand & creative</button><button data-tab="content">Content library</button><button data-tab="tech">Architecture & security</button><button data-tab="research">Research & compliance</button><button data-tab="launch">Launch checklist</button><button data-tab="files">All review links</button>
+</nav>
+<main class="content">
+<section class="section active" id="overview">
+ <h2>Executive overview</h2><p class="sub">What exists, what is proposed, and what is still waiting.</p>
+ <div class="grid">
+  <article class="card"><span class="state done">COMMITTED</span><h3>Brand and positioning</h3><p>101 CLUB by Pipsvillian, with the line “Trade the plan. Own the process.”</p><div class="links"><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/docs/BRAND-GUIDELINES.md">Brand guidelines ↗</a></div></article>
+  <article class="card"><span class="state done">COMMITTED</span><h3>Public website expansion</h3><p>Landing page, education, market intelligence, transparency and FAQ sections. Public fallback is available when Supabase is not configured.</p><div class="links"><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/src/Landing.tsx">Landing source ↗</a></div></article>
+  <article class="card"><span class="state done">COMMITTED</span><h3>Payment and broker boundaries</h3><p>Legacy broker verification and payment submission paths were removed from the workspace. Membership activation and signal publishing are disabled.</p></article>
+  <article class="card"><span class="state pending">PROPOSED · NOT APPLIED</span><h3>Supabase foundation</h3><p>RLS-first schema, immutable published signal records and membership/signal event history. Static checks passed; no database migration was run.</p><div class="links"><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/supabase/migrations/20261228000100_101_club_core.sql">Review migration ↗</a></div></article>
+  <article class="card"><span class="state pending">NOT VERIFIED</span><h3>Build and deployment</h3><p>Initial CI exposed a missing icon import; it was fixed, but a post-fix green run has not been returned. Vercel project is not visible in the connected team.</p></article>
+  <article class="card"><span class="state blocked">BLOCKED</span><h3>Live operations</h3><p>Telegram bot credentials, channel IDs, canonical Supabase project, market-data provider and legal approval are not configured.</p></article>
+ </div>
+ <div class="notice"><b>Important:</b> this is an implementation branch and draft pull request. Main has not been changed by this work. The application is not represented as deployed or production-ready.</div>
+</section>
+<section class="section" id="product">
+ <h2>Website & product</h2><p class="sub">The public-facing experience and member workspace foundations.</p>
+ <div class="grid">
+  <article class="card"><h3>Public experience</h3><p>Rebranded landing page with responsive sections and navigation.</p><ul><li>Education and learning themes</li><li>Market-intelligence explanation with source/freshness expectations</li><li>Transparency standards and FAQ</li><li>No unverified pricing or broker claims</li></ul><div class="links"><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/src/Landing.tsx">Landing source ↗</a><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/src/experience.css">Landing styles ↗</a></div></article>
+  <article class="card"><h3>Member workspace</h3><p>Existing journal, overview, signal desk and market-news UI retained as a starting point.</p><ul><li>Personal journal UI</li><li>Member and admin views scaffolded</li><li>Payment/broker verification data paths removed</li><li>Signal publishing disabled in preview</li></ul><div class="links"><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/src/App.tsx">Workspace source ↗</a><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/src/workspace.css">Workspace styles ↗</a></div></article>
+  <article class="card"><h3>Product architecture</h3><p>Roles, product boundaries, service map, data domains and integration approach.</p><div class="links"><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/docs/PRODUCT-AND-TECHNICAL-ARCHITECTURE.md">Architecture document ↗</a></div></article>
+  <article class="card"><h3>Current infrastructure audit</h3><p>Records discovered Supabase and Vercel state and explains why no production target was selected.</p><div class="links"><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/docs/PHASE-0-INFRASTRUCTURE-AUDIT.md">Infrastructure audit ↗</a></div></article>
+ </div>
+</section>
+<section class="section" id="brand">
+ <h2>Brand & creative assets</h2><p class="sub">Editable vector assets and reusable social templates.</p>
+ <div class="grid">
+  <article class="card"><h3>Brand identity</h3><p>Obsidian, graphite and electric-violet visual system; wordmark, mark, favicon and social share assets.</p><div class="links"><a href="https://github.com/Iffxeyyy07526/101Elite/tree/101-club-foundation/public/brand">Brand SVG assets ↗</a><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/docs/BRAND-GUIDELINES.md">Brand guide ↗</a></div></article>
+  <article class="card"><h3>Signal card template</h3><p>Editable placeholder-based visual; explicitly labelled as a template, not a live signal.</p><div class="links"><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/public/templates/signal-card-template.svg">Open SVG ↗</a></div></article>
+  <article class="card"><h3>Market brief template</h3><p>Source, publisher time, retrieval time and freshness fields.</p><div class="links"><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/public/templates/market-brief-template.svg">Open SVG ↗</a></div></article>
+  <article class="card"><h3>Education carousel cover</h3><p>Reusable cover for educational carousel series.</p><div class="links"><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/public/templates/education-carousel-cover.svg">Open SVG ↗</a></div></article>
+  <article class="card"><h3>Instagram story template</h3><p>Vertical story layout for short process notes.</p><div class="links"><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/public/templates/instagram-story-template.svg">Open SVG ↗</a></div></article>
+ </div>
+</section>
+<section class="section" id="content">
+ <h2>Content library</h2><p class="sub">130 drafted pieces and campaign concepts. Drafts are not scheduled or published.</p>
+ <div class="metrics">
+  <div class="metric"><strong>30</strong><span>Instagram posts</span></div><div class="metric"><strong>30</strong><span>Short-form video scripts</span></div><div class="metric"><strong>15</strong><span>Carousel scripts</span></div><div class="metric"><strong>30</strong><span>Telegram messages</span></div><div class="metric"><strong>10</strong><span>YouTube concepts</span></div><div class="metric"><strong>10</strong><span>YouTube Shorts scripts</span></div><div class="metric"><strong>5</strong><span>Campaign concepts</span></div><div class="metric"><strong>—</strong><span>Not scheduled / not published</span></div>
+ </div>
+ <div class="card"><h3>Content library and channel operations</h3><p>Editorial material, onboarding sequence, content pillars and Telegram operating procedures.</p><div class="links"><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/docs/CONTENT-LIBRARY.md">Open content library ↗</a><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/docs/TELEGRAM-OPERATIONS-PLAYBOOK.md">Telegram playbook ↗</a></div></div>
+ <div class="notice">No posts have been scheduled or published through a social account. Social account connections and publishing approval remain separate tasks.</div>
+</section>
+<section class="section" id="tech">
+ <h2>Architecture & security</h2><p class="sub">Review the proposed backend contract and actual validation status.</p>
+ <div class="grid">
+  <article class="card"><span class="state done">STATIC CHECKS PASSED</span><h3>Proposed database migration</h3><ul><li>11 RLS tables</li><li>22 required policies</li><li>6 SQL functions with pinned search_path</li><li>Immutable published signal content and lifecycle transitions</li><li>Append-only membership and signal event history</li><li>No hard-delete grants in the proposed migration</li></ul><div class="links"><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/supabase/migrations/20261228000100_101_club_core.sql">SQL migration ↗</a><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/scripts/check-migration.mjs">Static checker ↗</a></div></article>
+  <article class="card"><span class="state pending">NOT APPLIED</span><h3>Database and auth</h3><p>Canonical Supabase project is not confirmed. No schema has been applied and no member/admin isolation test has been run.</p><div class="links"><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/docs/ADMIN-BOOTSTRAP-RUNBOOK.md">Admin bootstrap runbook ↗</a></div></article>
+  <article class="card"><span class="state pending">CI RERUN PENDING</span><h3>Build workflow</h3><p>Node.js 24 LTS workflow and migration static check are committed. First build failed on a missing LockKeyhole import; fix committed, no later green run confirmed.</p><div class="links"><a href="https://github.com/Iffxeyyy07526/101Elite/actions">GitHub Actions ↗</a><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/.github/workflows/quality.yml">Workflow file ↗</a></div></article>
+  <article class="card"><span class="state blocked">BLOCKED</span><h3>Deployment and integrations</h3><p>Vercel project not visible in connected team; Telegram bot and market-data provider are not configured.</p></article>
+ </div>
+</section>
+<section class="section" id="research">
+ <h2>Research & compliance</h2><p class="sub">Initial desk research and issues requiring qualified counsel review.</p>
+ <div class="grid">
+  <article class="card"><h3>India regulatory research</h3><p>Initial RBI / SEBI issue map covering forex platforms, research/advisory classification and cross-border considerations.</p><div class="links"><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/docs/REGULATORY-AND-COMPETITIVE-RESEARCH.md">Research memo ↗</a><a href="https://www.rbi.org.in/CommonPerson/english/scripts/FAQs.aspx?Id=3347" target="_blank" rel="noreferrer">RBI forex FAQ ↗</a><a href="https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&glsId=1&sid=1&ssid=3" target="_blank" rel="noreferrer">SEBI regulations ↗</a></div></article>
+  <article class="card"><h3>Pre-launch legal checklist</h3><p>Service classification, instruments, jurisdictions, advertising, payment terms, privacy, security and launch gates.</p><div class="links"><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/docs/LEGAL-REVIEW-CHECKLIST.md">Legal review checklist ↗</a><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/docs/POLICY-DRAFTS.md">Policy drafting framework ↗</a></div></article>
+  <article class="card"><h3>Competitor snapshot</h3><p>Selected public education/community positioning examples. Not a market-share study or verified performance comparison.</p><div class="links"><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/docs/REGULATORY-AND-COMPETITIVE-RESEARCH.md">View comparison ↗</a></div></article>
+  <article class="card"><h3>Safety boundary</h3><p>No broker referrals, deposit collection, profit guarantees, live signal publication or performance advertising without the appropriate review and approvals.</p></article>
+ </div>
+</section>
+<section class="section" id="launch">
+ <h2>Launch checklist</h2><p class="sub">Remaining work before a safe preview and production launch.</p>
+ <input class="search" id="filter" placeholder="Filter launch tasks…">
+ <div class="card"><table class="table" id="tasks"><thead><tr><th>Task</th><th>Status</th><th>What is needed</th></tr></thead><tbody>
+ <tr><td>Confirm canonical Supabase project</td><td class="state blocked">BLOCKED</td><td>Owner confirms target and recovery/backup plan.</td></tr>
+ <tr><td>Apply migration in test project</td><td class="state pending">NOT STARTED</td><td>Review SQL, apply in isolated environment, test rollback and RLS.</td></tr>
+ <tr><td>Authentication and RLS tests</td><td class="state pending">NOT TESTED</td><td>Separate member/admin accounts; verify private row isolation.</td></tr>
+ <tr><td>Vercel project and preview</td><td class="state blocked">BLOCKED</td><td>Resolve account/team ownership and connect repository.</td></tr>
+ <tr><td>CI after import fix</td><td class="state pending">PENDING</td><td>Obtain a green post-fix build and migration check run.</td></tr>
+ <tr><td>Telegram bot and channels</td><td class="state blocked">BLOCKED</td><td>Owner-controlled bot token, channel IDs, webhook deployment.</td></tr>
+ <tr><td>Market-data provider</td><td class="state blocked">BLOCKED</td><td>Choose provider and verify API and redistribution licence.</td></tr>
+ <tr><td>Legal/compliance sign-off</td><td class="state blocked">BLOCKED</td><td>Qualified counsel reviews exact product, instruments and countries.</td></tr>
+ <tr><td>Terms, privacy and risk disclosures</td><td class="state pending">NOT STARTED</td><td>Complete placeholders and counsel review before collecting data/payments.</td></tr>
+ <tr><td>Responsive, accessibility and E2E QA</td><td class="state pending">NOT TESTED</td><td>Test real devices, assistive tech and critical user journeys.</td></tr>
+ <tr><td>Payment and membership offer</td><td class="state blocked">PAUSED</td><td>Only revisit after lawful service scope, provider and approved terms.</td></tr>
+ <tr><td>Social scheduling</td><td class="state pending">NOT CONNECTED</td><td>Connect official brand accounts and approve calendar.</td></tr>
+ </tbody></table></div>
+ <div class="notice">Credentials, tokens, account IDs and production access must be supplied/configured by the account owner in the relevant provider. This dashboard does not contain secrets.</div>
+</section>
+<section class="section" id="files">
+ <h2>All review links</h2><p class="sub">The main documents and implementation files in one index.</p>
+ <input class="search" id="linkFilter" placeholder="Search files and documents…">
+ <div class="card" id="linkList">
+ <table class="table"><thead><tr><th>Area</th><th>File / resource</th><th>Purpose</th></tr></thead><tbody>
+ <tr><td>Project</td><td><a href="https://github.com/Iffxeyyy07526/101Elite/pull/4">Draft PR #4</a></td><td>Review all proposed changes before merge.</td></tr>
+ <tr><td>Project</td><td><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/docs/PROJECT-STATUS.md">PROJECT-STATUS.md</a></td><td>Evidence-based implementation status.</td></tr>
+ <tr><td>Project</td><td><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/docs/EXECUTION-BACKLOG.md">EXECUTION-BACKLOG.md</a></td><td>Phase-by-phase task progress.</td></tr>
+ <tr><td>Project</td><td><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/docs/PHASE-0-INFRASTRUCTURE-AUDIT.md">Infrastructure audit</a></td><td>Connected infrastructure findings.</td></tr>
+ <tr><td>Brand</td><td><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/docs/BRAND-GUIDELINES.md">Brand guidelines</a></td><td>Visual system, typography and usage.</td></tr>
+ <tr><td>Product</td><td><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/docs/PRODUCT-AND-TECHNICAL-ARCHITECTURE.md">Product & technical architecture</a></td><td>Service map and implementation design.</td></tr>
+ <tr><td>Content</td><td><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/docs/CONTENT-LIBRARY.md">Content library</a></td><td>130 draft content pieces and campaigns.</td></tr>
+ <tr><td>Telegram</td><td><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/docs/TELEGRAM-OPERATIONS-PLAYBOOK.md">Telegram playbook</a></td><td>Channel topology, bot commands and operations.</td></tr>
+ <tr><td>Research</td><td><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/docs/REGULATORY-AND-COMPETITIVE-RESEARCH.md">Regulatory & competitor research</a></td><td>India regulatory issue map and competitor sample.</td></tr>
+ <tr><td>Compliance</td><td><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/docs/LEGAL-REVIEW-CHECKLIST.md">Legal review checklist</a></td><td>Required counsel review topics.</td></tr>
+ <tr><td>Compliance</td><td><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/docs/POLICY-DRAFTS.md">Policy drafting framework</a></td><td>Outline only; not approved legal policies.</td></tr>
+ <tr><td>Operations</td><td><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/docs/ADMIN-BOOTSTRAP-RUNBOOK.md">Admin bootstrap runbook</a></td><td>Secure first-admin procedure.</td></tr>
+ <tr><td>Database</td><td><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/supabase/migrations/20261228000100_101_club_core.sql">Core migration</a></td><td>Proposed schema and RLS policies; not applied.</td></tr>
+ <tr><td>Quality</td><td><a href="https://github.com/Iffxeyyy07526/101Elite/blob/101-club-foundation/scripts/check-migration.mjs">Migration checker</a></td><td>Static policy and SQL safety checks.</td></tr>
+ <tr><td>Quality</td><td><a href="https://github.com/Iffxeyyy07526/101Elite/actions">GitHub Actions</a></td><td>Inspect build and CI workflow results.</td></tr>
+ <tr><td>Creative</td><td><a href="https://github.com/Iffxeyyy07526/101Elite/tree/101-club-foundation/public/brand">Brand assets folder</a></td><td>Editable vector marks and social assets.</td></tr>
+ <tr><td>Creative</td><td><a href="https://github.com/Iffxeyyy07526/101Elite/tree/101-club-foundation/public/templates">Creative templates folder</a></td><td>Signal, market brief, carousel and story templates.</td></tr>
+ </tbody></table></div>
+</section>
+</main>
+</div>
+<div class="footer">101 CLUB by Pipsvillian · Review dashboard · Generated from the implementation branch · Not a production status monitor</div>
+</div>
+<script>
+document.querySelectorAll('[data-tab]').forEach(function(button){button.addEventListener('click',function(){document.querySelectorAll('[data-tab]').forEach(function(b){b.classList.remove('active')});document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active')});button.classList.add('active');document.getElementById(button.dataset.tab).classList.add('active');});});
+function bindFilter(inputId,tableId){var input=document.getElementById(inputId),table=document.getElementById(tableId);if(!input||!table)return;input.addEventListener('input',function(){var q=input.value.toLowerCase();table.querySelectorAll('tbody tr').forEach(function(row){row.classList.toggle('hidden',!row.textContent.toLowerCase().includes(q));});});}
+bindFilter('filter','tasks');bindFilter('linkFilter','linkList');
+</script>
+</body></html>

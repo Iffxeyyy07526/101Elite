@@ -216,7 +216,7 @@ create policy club_audit_admin_insert on public.club_audit_log for insert to aut
 create or replace function public.club_record_membership_event()
 returns trigger language plpgsql security definer
 set search_path = pg_catalog, public
-as $
+as $$
 begin
   if tg_op = 'INSERT' then
     insert into public.club_membership_events(membership_id, user_id, actor_id, event_type, after_state)
@@ -235,7 +235,7 @@ begin
   );
   return new;
 end;
-$;
+$$;
 
 drop trigger if exists club_memberships_audit_events on public.club_memberships;
 create trigger club_memberships_audit_events after insert or update on public.club_memberships
@@ -244,7 +244,7 @@ for each row execute function public.club_record_membership_event();
 create or replace function public.club_guard_published_signal()
 returns trigger language plpgsql
 set search_path = pg_catalog, public
-as $
+as $$
 begin
   if old.status <> 'draft' and (
     new.signal_code is distinct from old.signal_code or
@@ -263,12 +263,12 @@ begin
   end if;
   return new;
 end;
-$;
+$$;
 
 create or replace function public.club_record_signal_event()
 returns trigger language plpgsql security definer
 set search_path = pg_catalog, public
-as $
+as $$
 begin
   if tg_op = 'INSERT' then
     insert into public.club_signal_events(signal_id, actor_id, event_type, after_state)
@@ -286,7 +286,7 @@ begin
   );
   return new;
 end;
-$;
+$$;
 
 drop trigger if exists club_signals_guard_immutable on public.club_signals;
 create trigger club_signals_guard_immutable before update on public.club_signals

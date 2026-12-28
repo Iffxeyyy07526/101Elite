@@ -317,7 +317,7 @@ grant insert, update on public.club_market_updates to authenticated;
 grant insert, update on public.club_announcements to authenticated;
 grant select, update on public.club_profiles to authenticated;
 grant select on public.club_memberships, public.club_membership_events, public.club_signals, public.club_signal_events to authenticated;
-grant insert, update, delete on public.club_signals to authenticated;
+grant insert, update on public.club_signals to authenticated;
 grant insert on public.club_signal_events to authenticated;
 grant insert, select on public.club_support_tickets to authenticated;
 grant update on public.club_support_tickets to authenticated;

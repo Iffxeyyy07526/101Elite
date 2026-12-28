@@ -28,5 +28,7 @@ jobs:
           node-version: "20"
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Validate proposed database migration
+        run: npm run check:migration
       - name: Typecheck and production build
         run: npm run build
